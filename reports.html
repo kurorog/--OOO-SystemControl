@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отчеты - СистемаКонтроля</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h1>СистемаКонтроля</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i>📊</i> Дашборд</a></li>
+                <li><a href="projects.html"><i>🏗️</i> Проекты</a></li>
+                <li><a href="defects.html"><i>⚠️</i> Дефекты</a></li>
+                <li><a href="users.html"><i>👥</i> Пользователи</a></li>
+                <li><a href="reports.html" class="active"><i>📈</i> Отчеты</a></li>
+                <li><a href="settings.html"><i>⚙️</i> Настройки</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h2>Аналитика и отчетность</h2>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Иван+Иванов&background=3498db&color=fff" alt="Пользователь">
+                    <div>
+                        <div>Иван Иванов</div>
+                        <small>Менеджер проекта</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Статистика дефектов</h3>
+                    <div>
+                        <button class="btn btn-primary export-csv">Экспорт в CSV</button>
+                        <button class="btn btn-success export-excel">Экспорт в Excel</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="charts-container">
+                        <div class="chart-card">
+                            <h4>Дефекты по статусам</h4>
+                            <div class="chart-placeholder">
+                                <div class="chart-bar" style="height: 80%; background: var(--secondary);" title="Новые: 12"></div>
+                                <div class="chart-bar" style="height: 60%; background: var(--warning);" title="В работе: 8"></div>
+                                <div class="chart-bar" style="height: 40%; background: var(--success);" title="На проверке: 5"></div>
+                                <div class="chart-bar" style="height: 100%; background: var(--danger);" title="Закрыто: 24"></div>
+                            </div>
+                            <div class="chart-labels">
+                                <span>Новые</span>
+                                <span>В работе</span>
+                                <span>На проверке</span>
+                                <span>Закрыто</span>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h4>Дефекты по приоритетам</h4>
+                            <div class="chart-pie">
+                                <div class="pie-segment" style="--percentage: 30; --color: var(--danger);" title="Высокий: 30%"></div>
+                                <div class="pie-segment" style="--percentage: 50; --color: var(--warning);" title="Средний: 50%"></div>
+                                <div class="pie-segment" style="--percentage: 20; --color: var(--success);" title="Низкий: 20%"></div>
+                            </div>
+                            <div class="chart-legend">
+                                <div class="legend-item">
+                                    <span class="color-dot high"></span>
+                                    <span>Высокий (30%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="color-dot medium"></span>
+                                    <span>Средний (50%)</span>
+                                </div>
+                                <div class="legend-item">
+                                    <span class="color-dot low"></span>
+                                    <span>Низкий (20%)</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Отчет по проектам</h3>
+                    <button class="btn btn-primary generate-report">Сформировать отчет</button>
+                </div>
+                <div class="card-body">
+                    <div class="report-stats">
+                        <div class="report-item">
+                            <h4>Общее количество дефектов</h4>
+                            <div class="value">49</div>
+                        </div>
+                        <div class="report-item">
+                            <h4>Среднее время устранения</h4>
+                            <div class="value">7.2 дня</div>
+                        </div>
+                        <div class="report-item">
+                            <h4>Процент закрытых дефектов</h4>
+                            <div class="value">49%</div>
+                        </div>
+                        <div class="report-item">
+                            <h4>Активных проектов</h4>
+                            <div class="value">3</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/reports.js"></script>
+</body>
+</html>

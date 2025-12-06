@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Пользователи - СистемаКонтроля</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h1>СистемаКонтроля</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i>📊</i> Дашборд</a></li>
+                <li><a href="projects.html"><i>🏗️</i> Проекты</a></li>
+                <li><a href="defects.html"><i>⚠️</i> Дефекты</a></li>
+                <li><a href="users.html" class="active"><i>👥</i> Пользователи</a></li>
+                <li><a href="reports.html"><i>📈</i> Отчеты</a></li>
+                <li><a href="settings.html"><i>⚙️</i> Настройки</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h2>Управление пользователями</h2>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Иван+Иванов&background=3498db&color=fff" alt="Пользователь">
+                    <div>
+                        <div>Иван Иванов</div>
+                        <small>Менеджер проекта</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Список пользователей</h3>
+                    <button class="btn btn-primary" id="addUserBtn">Добавить пользователя</button>
+                </div>
+                <div class="card-body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>ФИО</th>
+                                <th>Должность</th>
+                                <th>Роль</th>
+                                <th>Email</th>
+                                <th>Телефон</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#001</td>
+                                <td>Иванов Иван Иванович</td>
+                                <td>Менеджер проекта</td>
+                                <td><span class="role manager">Менеджер</span></td>
+                                <td>ivanov@mail.ru</td>
+                                <td>+7 (999) 123-45-67</td>
+                                <td><span class="status status-active">Активен</span></td>
+                                <td class="actions">
+                                    <button class="btn btn-primary">Просмотр</button>
+                                    <button class="btn btn-success">Изменить</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td>Петров Алексей Сергеевич</td>
+                                <td>Инженер</td>
+                                <td><span class="role engineer">Инженер</span></td>
+                                <td>petrov@mail.ru</td>
+                                <td>+7 (999) 123-45-68</td>
+                                <td><span class="status status-active">Активен</span></td>
+                                <td class="actions">
+                                    <button class="btn btn-primary">Просмотр</button>
+                                    <button class="btn btn-success">Изменить</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#003</td>
+                                <td>Сидорова Мария Петровна</td>
+                                <td>Руководитель отдела</td>
+                                <td><span class="role admin">Руководитель</span></td>
+                                <td>sidorova@mail.ru</td>
+                                <td>+7 (999) 123-45-69</td>
+                                <td><span class="status status-active">Активен</span></td>
+                                <td class="actions">
+                                    <button class="btn btn-primary">Просмотр</button>
+                                    <button class="btn btn-success">Изменить</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/users.js"></script>
+</body>
+</html>

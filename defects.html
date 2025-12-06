@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Дефекты - СистемаКонтроля</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h1>СистемаКонтроля</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i>📊</i> Дашборд</a></li>
+                <li><a href="projects.html"><i>🏗️</i> Проекты</a></li>
+                <li><a href="defects.html" class="active"><i>⚠️</i> Дефекты</a></li>
+                <li><a href="users.html"><i>👥</i> Пользователи</a></li>
+                <li><a href="reports.html"><i>📈</i> Отчеты</a></li>
+                <li><a href="settings.html"><i>⚙️</i> Настройки</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h2>Управление дефектами</h2>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Иван+Иванов&background=3498db&color=fff" alt="Пользователь">
+                    <div>
+                        <div>Иван Иванов</div>
+                        <small>Менеджер проекта</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Фильтры -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Фильтры</h3>
+                </div>
+                <div class="card-body">
+                    <div class="filters">
+                        <div class="form-group">
+                            <label>Статус</label>
+                            <select id="statusFilter">
+                                <option value="">Все статусы</option>
+                                <option value="new">Новая</option>
+                                <option value="in-progress">В работе</option>
+                                <option value="in-review">На проверке</option>
+                                <option value="closed">Закрыта</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Приоритет</label>
+                            <select id="priorityFilter">
+                                <option value="">Все приоритеты</option>
+                                <option value="high">Высокий</option>
+                                <option value="medium">Средний</option>
+                                <option value="low">Низкий</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Проект</label>
+                            <select id="projectFilter">
+                                <option value="">Все проекты</option>
+                                <option value="1">ЖК "Северный"</option>
+                                <option value="2">Офисный центр "Плаза"</option>
+                                <option value="3">Торговый центр "Восток"</option>
+                            </select>
+                        </div>
+                        <button class="btn btn-primary">Применить</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Таблица дефектов -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Список дефектов</h3>
+                    <button class="btn btn-primary" id="addDefectBtn">Добавить дефект</button>
+                </div>
+                <div class="card-body">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Название</th>
+                                <th>Проект</th>
+                                <th>Приоритет</th>
+                                <th>Исполнитель</th>
+                                <th>Срок</th>
+                                <th>Статус</th>
+                                <th>Действия</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>#001</td>
+                                <td>Трещина в фундаменте</td>
+                                <td>ЖК "Северный"</td>
+                                <td><span class="priority priority-high"></span> Высокий</td>
+                                <td>Петров А.С.</td>
+                                <td>15.10.2023</td>
+                                <td><span class="status status-new">Новая</span></td>
+                                <td class="actions">
+                                    <button class="btn btn-primary">Просмотр</button>
+                                    <button class="btn btn-success">Изменить</button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>#002</td>
+                                <td>Несоответствие электромонтажа</td>
+                                <td>Офисный центр "Плаза"</td>
+                                <td><span class="priority priority-medium"></span> Средний</td>
+                                <td>Сидоров В.П.</td>
+                                <td>20.10.2023</td>
+                                <td><span class="status status-in-progress">В работе</span></td>
+                                <td class="actions">
+                                    <button class="btn btn-primary">Просмотр</button>
+                                    <button class="btn btn-success">Изменить</button>
+                                </td>
+                            </tr>
+                            <!-- Остальные дефекты -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно добавления дефекта -->
+    <div class="modal" id="addDefectModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Добавление дефекта</h3>
+                <button class="close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="defectForm">
+                    <div class="form-group">
+                        <label for="defectTitle">Название дефекта</label>
+                        <input type="text" id="defectTitle" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="defectProject">Проект</label>
+                        <select id="defectProject" required>
+                            <option value="">Выберите проект</option>
+                            <option value="1">ЖК "Северный"</option>
+                            <option value="2">Офисный центр "Плаза"</option>
+                            <option value="3">Торговый центр "Восток"</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="defectPriority">Приоритет</label>
+                            <select id="defectPriority" required>
+                                <option value="high">Высокий</option>
+                                <option value="medium">Средний</option>
+                                <option value="low">Низкий</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="defectAssignee">Исполнитель</label>
+                            <select id="defectAssignee" required>
+                                <option value="">Выберите исполнителя</option>
+                                <option value="1">Петров А.С.</option>
+                                <option value="2">Сидоров В.П.</option>
+                                <option value="3">Козлов И.М.</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="defectDeadline">Срок устранения</label>
+                        <input type="date" id="defectDeadline" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="defectDescription">Описание</label>
+                        <textarea id="defectDescription" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="defectAttachments">Прикрепленные файлы</label>
+                        <input type="file" id="defectAttachments" multiple>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" id="cancelDefectBtn">Отмена</button>
+                <button class="btn btn-success" id="saveDefectBtn">Сохранить</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+    <script src="js/defects.js"></script>
+</body>
+</html>

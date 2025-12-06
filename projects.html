@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проекты - СистемаКонтроля</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="sidebar">
+            <div class="logo">
+                <h1>СистемаКонтроля</h1>
+            </div>
+            <ul class="nav-links">
+                <li><a href="index.html"><i>📊</i> Дашборд</a></li>
+                <li><a href="projects.html" class="active"><i>🏗️</i> Проекты</a></li>
+                <li><a href="defects.html"><i>⚠️</i> Дефекты</a></li>
+                <li><a href="users.html"><i>👥</i> Пользователи</a></li>
+                <li><a href="reports.html"><i>📈</i> Отчеты</a></li>
+                <li><a href="settings.html"><i>⚙️</i> Настройки</a></li>
+            </ul>
+        </div>
+
+        <div class="main-content">
+            <div class="header">
+                <h2>Управление проектами</h2>
+                <div class="user-info">
+                    <img src="https://ui-avatars.com/api/?name=Иван+Иванов&background=3498db&color=fff" alt="Пользователь">
+                    <div>
+                        <div>Иван Иванов</div>
+                        <small>Менеджер проекта</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-header">
+                    <h3>Список проектов</h3>
+                    <button class="btn btn-primary" id="addProjectBtn">Добавить проект</button>
+                </div>
+                <div class="card-body">
+                    <div class="projects-grid">
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h4>ЖК "Северный"</h4>
+                                <span class="project-status active">Активный</span>
+                            </div>
+                            <p>Многоэтажный жилой комплекс в северном районе города</p>
+                            <div class="project-details">
+                                <div class="detail">
+                                    <span class="label">Менеджер:</span>
+                                    <span class="value">Иванов И.И.</span>
+                                </div>
+                                <div class="detail">
+                                    <span class="label">Дата начала:</span>
+                                    <span class="value">01.03.2023</span>
+                                </div>
+                                <div class="detail">
+                                    <span class="label">Дата окончания:</span>
+                                    <span class="value">30.11.2023</span>
+                                </div>
+                            </div>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <span class="number">8</span>
+                                    <span class="label">Дефектов</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="number">75%</span>
+                                    <span class="label">Завершено</span>
+                                </div>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-primary">Подробнее</button>
+                                <button class="btn btn-success">Редактировать</button>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <div class="project-header">
+                                <h4>Офисный центр "Плаза"</h4>
+                                <span class="project-status active">Активный</span>
+                            </div>
+                            <p>Бизнес-центр класса А в центре города</p>
+                            <div class="project-details">
+                                <div class="detail">
+                                    <span class="label">Менеджер:</span>
+                                    <span class="value">Петров П.П.</span>
+                                </div>
+                                <div class="detail">
+                                    <span class="label">Дата начала:</span>
+                                    <span class="value">15.04.2023</span>
+                                </div>
+                                <div class="detail">
+                                    <span class="label">Дата окончания:</span>
+                                    <span class="value">20.12.2023</span>
+                                </div>
+                            </div>
+                            <div class="project-stats">
+                                <div class="stat">
+                                    <span class="number">5</span>
+                                    <span class="label">Дефектов</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="number">60%</span>
+                                    <span class="label">Завершено</span>
+                                </div>
+                            </div>
+                            <div class="project-actions">
+                                <button class="btn btn-primary">Подробнее</button>
+                                <button class="btn btn-success">Редактировать</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="js/script.js"></script>
+    <script src="js/projects.js"></script>
+</body>
+</html>
